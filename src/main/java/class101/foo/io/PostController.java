@@ -23,8 +23,8 @@ public class PostController {
         return postRepository.findAll();
     }
     
-    // 2-2 글 목록을 페이징하여 반환
-    
+    // 2-2 글 목록을 페이징하여 반환 tttt
+
     // 3. 글 번호로 조회
     
     // 4. 글 내용으로 검색 -> 해당 내용이 포함된 모든 글
