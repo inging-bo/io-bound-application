@@ -27,7 +27,7 @@ public class PostController {
 //    public List<Post> getPostList() {
 //        return postRepository.findAll();
 //    }
-    
+
     // 2-2 글 목록을 페이징하여 반환
     @GetMapping("/posts")
     public Page<Post> getPostList(@RequestParam(defaultValue = "1") Integer page) {
@@ -41,7 +41,12 @@ public class PostController {
     public Post getPostById(@PathVariable("id") Long id) {
         return postRepository.findById(id).get();
     }
-    
+
     // 4. 글 내용으로 검색 -> 해당 내용이 포함된 모든 글
+    @GetMapping("/search")
+    public List<Post> findPostsByContent(@RequestParam String content) {
+        return postRepository.findByContentContains(content);
+    }
+
 
 }
